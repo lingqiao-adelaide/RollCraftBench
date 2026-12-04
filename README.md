@@ -23,7 +23,7 @@ RollCraft level server (cached on first use, so experiments rerun on identical l
 **→ New here? Read the [research guide](docs/GUIDE.md)**: concepts, the Python library, building and
 evaluating agents, analysing results, and experiment design.
 
-![The inspection UI: what the agent saw and its proposed line (left), the result (right), the step list and details](docs/ui.png)
+![The web UI (a viewer; agents run from Python): what the agent saw and its proposed line (left), the live view with its next planned push (right), its streamed thinking (top), and the steps]((docs/ui.png)
 
 - **Real game, real gestures.** Push the ball, draw lines, place blocks, balls, TNT, rockets, rivets and
   clocks, exactly as a player does, inside the game's own touch handling and physics.
