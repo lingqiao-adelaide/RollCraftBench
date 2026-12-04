@@ -1,0 +1,93 @@
+{
+ "id": "K2AMPT1DZE",
+ "displayId": "K2AMP-T1DZE",
+ "url": "https://rollcraft-server.onrender.com/l/K2AMPT1DZE",
+ "name": "Where to Boost",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "boostZone",
+  "polygon"
+ ],
+ "tools": [
+  "force"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:25.693Z",
+ "updatedAt": "2026-10-24T12:16:25.693Z",
+ "level": {
+  "id": "user-526674ed",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1340,
+    560
+   ]
+  },
+  "name": "Where to Boost",
+  "limits": {
+   "maxPushSpeed": 1250
+  },
+  "objects": [
+   {
+    "type": "polygon",
+    "points": [
+     [
+      480,
+      90
+     ],
+     [
+      880,
+      90
+     ],
+     [
+      880,
+      290
+     ]
+    ]
+   },
+   {
+    "type": "polygon",
+    "points": [
+     [
+      400,
+      590
+     ],
+     [
+      0,
+      590
+     ],
+     [
+      0,
+      390
+     ]
+    ]
+   },
+   {
+    "x": 500,
+    "y": 460,
+    "type": "boostZone",
+    "width": 300,
+    "height": 220,
+    "strength": 3100
+   }
+  ],
+  "solution": [
+   "wait:4.3",
+   "force:593,1101"
+  ],
+  "inventory": {
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-09",
+  "name": "TNT",
+  "howItWorks": "TNT: Hits make it go BOOM and blow up brick walls!",
+  "hint": "Hit the TNT to blow up the wall, then push the ball through the opening into the GOAL!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1210,
+      340
+    ]
+  },
+  "objects": [
+    {
+      "x": 990,
+      "y": 100,
+      "type": "rect",
+      "width": 80,
+      "height": 400,
+      "breakable": true
+    },
+    {
+      "x": 980,
+      "y": 490,
+      "type": "rect",
+      "width": 580,
+      "height": 120,
+      "breakable": true
+    },
+    {
+      "x": 1450,
+      "y": 80,
+      "type": "rect",
+      "width": 110,
+      "height": 410,
+      "breakable": true
+    },
+    {
+      "type": "tnt",
+      "position": [
+        850,
+        270
+      ]
+    }
+  ],
+  "solution": [
+    "wait:2.6",
+    "force:1640,742",
+    "wait:2",
+    "force:1103,1422"
+  ],
+  "inventory": {
+    "force": 2
+  }
+}

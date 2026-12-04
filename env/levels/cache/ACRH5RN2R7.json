@@ -1,0 +1,118 @@
+{
+ "id": "ACRH5RN2R7",
+ "displayId": "ACRH5-RN2R7",
+ "url": "https://rollcraft-server.onrender.com/l/ACRH5RN2R7",
+ "name": "TNT Obstacles",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "cart",
+  "glass",
+  "polygon",
+  "rect"
+ ],
+ "tools": [
+  "force",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:28.496Z",
+ "updatedAt": "2026-10-24T12:16:28.496Z",
+ "level": {
+  "id": "user-125b75ec",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1880,
+    190
+   ]
+  },
+  "name": "TNT Obstacles",
+  "objects": [
+   {
+    "type": "polygon",
+    "points": [
+     [
+      680,
+      80
+     ],
+     [
+      1080,
+      90
+     ],
+     [
+      1090,
+      770
+     ],
+     [
+      790,
+      790
+     ]
+    ]
+   },
+   {
+    "x": 1270,
+    "y": 80,
+    "type": "rect",
+    "width": 470,
+    "height": 340,
+    "breakable": true
+   },
+   {
+    "type": "cart",
+    "width": 260,
+    "position": [
+     1440,
+     470
+    ],
+    "wheelRadius": 24
+   },
+   {
+    "x": 1385,
+    "y": 510,
+    "type": "glass",
+    "width": 30,
+    "height": 300,
+    "breakSpeed": 700
+   },
+   {
+    "x": 1020,
+    "y": 925,
+    "type": "glass",
+    "width": 920,
+    "height": 75,
+    "breakSpeed": 700
+   },
+   {
+    "x": 770,
+    "y": 1100,
+    "type": "rect",
+    "width": 1290,
+    "height": 70,
+    "breakable": true
+   }
+  ],
+  "solution": [
+   "wait:3.3",
+   "tnt:1202,529",
+   "wait:5",
+   "force:927,1543",
+   "wait:5",
+   "force:302,1774"
+  ],
+  "inventory": {
+   "tnt": 1,
+   "force": 3
+  },
+  "schemaVersion": 1
+ }
+}

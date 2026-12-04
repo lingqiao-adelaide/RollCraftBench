@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-05",
+  "name": "Push the blue ball",
+  "howItWorks": "Ball Bump: Balls can bump each other! Any ball reaching the GOAL counts as a win.",
+  "hint": "Push the red ball into the blue ball to knock it off the edge and into the GOAL!",
+  "ball": {
+    "position": [
+      920,
+      420
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1460,
+      310
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 500
+  },
+  "objects": [
+    {
+      "x": 690,
+      "y": 90,
+      "type": "rect",
+      "width": 660,
+      "height": 310
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1200,
+        450
+      ],
+      "pushable": false
+    }
+  ],
+  "solution": [
+    "wait:2.5",
+    "force:472,17"
+  ],
+  "inventory": {
+    "force": 1
+  }
+}

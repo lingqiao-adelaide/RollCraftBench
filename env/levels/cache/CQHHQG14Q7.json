@@ -1,0 +1,121 @@
+{
+ "id": "CQHHQG14Q7",
+ "displayId": "CQHHQ-G14Q7",
+ "url": "https://rollcraft-server.onrender.com/l/CQHHQG14Q7",
+ "name": "TNT Festival",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "rect"
+ ],
+ "tools": [
+  "ball",
+  "force",
+  "line",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:38.794Z",
+ "updatedAt": "2026-10-24T12:16:38.794Z",
+ "level": {
+  "id": "user-d3bdd7f8",
+  "ball": {
+   "position": [
+    130,
+    1400
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1280,
+    690
+   ]
+  },
+  "name": "TNT Festival",
+  "limits": {
+   "maxPushSpeed": 650
+  },
+  "objects": [
+   {
+    "x": 440,
+    "y": 90,
+    "type": "rect",
+    "width": 710,
+    "height": 1000
+   },
+   {
+    "x": 70,
+    "y": 80,
+    "type": "rect",
+    "width": 300,
+    "height": 1300
+   },
+   {
+    "x": 1200,
+    "y": 850,
+    "type": "rect",
+    "width": 610,
+    "height": 160
+   },
+   {
+    "x": 1660,
+    "y": 80,
+    "type": "rect",
+    "width": 270,
+    "height": 480,
+    "breakable": true
+   },
+   {
+    "x": 1660,
+    "y": 560,
+    "type": "rect",
+    "width": 90,
+    "height": 270,
+    "breakable": true
+   },
+   {
+    "x": 1270,
+    "y": 80,
+    "type": "rect",
+    "width": 320,
+    "height": 450
+   },
+   {
+    "x": 1455,
+    "y": 530,
+    "type": "glass",
+    "width": 30,
+    "height": 300,
+    "breakSpeed": 700
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "line:1519,535,1518,555,1518,584,1518,608,1518,627,1518,653,1518,671,1518,689,1518,708,1518,725,1526,740,1544,744,1566,748,1585,748,1606,746,1625,746,1644,745",
+   "wait:5",
+   "tnt:1589,807",
+   "wait:5",
+   "ball:1518,798",
+   "wait:4.8",
+   "tnt:1802,615",
+   "wait:5",
+   "line:1870,593,1887,602,1910,616,1926,630,1947,654,1959,667,1972,681,1994,706,2007,728,2020,749,2029,765,2044,784",
+   "wait:5",
+   "line:330,1418,352,1424,381,1424,410,1425,436,1426,461,1426,486,1424,511,1416,540,1399,573,1379,615,1355,664,1328,730,1296,785,1264,834,1235,878,1204,904,1189,929,1172,955,1158,977,1147",
+   "wait:5",
+   "force:645,84"
+  ],
+  "inventory": {
+   "tnt": 2,
+   "ball": 1,
+   "line": 3,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

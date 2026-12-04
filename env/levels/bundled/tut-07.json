@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-07",
+  "name": "Fast and slow zone",
+  "howItWorks": "Boost & Slow: Orange speeds you up! Blue slows you down like floating in water.",
+  "hint": "Push up into the boost zone to fly over the wall, then float down into the GOAL!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      680,
+      210
+    ]
+  },
+  "objects": [
+    {
+      "x": 540,
+      "y": 410,
+      "type": "slowZone",
+      "width": 330,
+      "height": 400,
+      "strength": 3
+    },
+    {
+      "x": 390,
+      "y": 80,
+      "type": "rect",
+      "width": 80,
+      "height": 590,
+      "breakable": true
+    },
+    {
+      "x": 60,
+      "y": 440,
+      "type": "boostZone",
+      "width": 300,
+      "height": 220,
+      "strength": 1500
+    }
+  ],
+  "solution": [
+    "wait:2.6",
+    "force:133,1795"
+  ],
+  "inventory": {
+    "force": 1
+  }
+}

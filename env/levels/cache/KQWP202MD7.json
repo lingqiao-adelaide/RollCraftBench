@@ -1,0 +1,91 @@
+{
+ "id": "KQWP202MD7",
+ "displayId": "KQWP2-02MD7",
+ "url": "https://rollcraft-server.onrender.com/l/KQWP202MD7",
+ "name": "TNT trap",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "rect",
+  "rocket",
+  "tnt"
+ ],
+ "tools": [
+  "force",
+  "line"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-19T01:28:20.652Z",
+ "updatedAt": "2026-10-19T01:28:20.652Z",
+ "level": {
+  "id": "user-0eadf7c5",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1500,
+    700
+   ]
+  },
+  "name": "TNT trap",
+  "objects": [
+   {
+    "x": 1060,
+    "y": 115,
+    "type": "glass",
+    "width": 300,
+    "height": 955,
+    "breakSpeed": 700
+   },
+   {
+    "type": "rocket",
+    "angle": 0,
+    "position": [
+     520,
+     510
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     500,
+     150
+    ]
+   },
+   {
+    "x": 730,
+    "y": 90,
+    "type": "rect",
+    "width": 300,
+    "height": 1000,
+    "breakable": true
+   }
+  ],
+  "solution": [
+   "wait:4.4",
+   "force:586,1149",
+   "wait:5",
+   "line:13,463,29,465,118,465,195,453,254,449,291,450,315,454,317,404,314,311,325,227,340,191,353,145,358,122,358,96",
+   "wait:5",
+   "force:-726,1569",
+   "wait:2.5",
+   "force:779,1623",
+   "wait:3.2",
+   "force:-997,1499"
+  ],
+  "inventory": {
+   "line": 1,
+   "force": 6
+  },
+  "schemaVersion": 1
+ }
+}

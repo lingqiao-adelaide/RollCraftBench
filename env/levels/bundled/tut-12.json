@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-12",
+  "name": "Cart",
+  "howItWorks": "Cart: A rolling cart on wheels that easily slides forward when hit.",
+  "hint": "Drop a blue ball in front of the cart, then ram the cart with the red ball to push it in!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1300,
+      190
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 1100
+  },
+  "objects": [
+    {
+      "type": "cart",
+      "width": 260,
+      "position": [
+        630,
+        120
+      ],
+      "wheelRadius": 24
+    },
+    {
+      "x": 170,
+      "y": 200,
+      "type": "rect",
+      "width": 690,
+      "height": 140
+    }
+  ],
+  "solution": [
+    "wait:2.1",
+    "ball:1119,150",
+    "wait:2.3",
+    "force:1100,0"
+  ],
+  "inventory": {
+    "ball": 1,
+    "force": 1
+  }
+}

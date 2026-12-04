@@ -1,0 +1,145 @@
+{
+ "id": "M7HEFRGQ2F",
+ "displayId": "M7HEF-RGQ2F",
+ "url": "https://rollcraft-server.onrender.com/l/M7HEFRGQ2F",
+ "name": "You Gotta be SMART",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "noDropZone",
+  "polygon",
+  "rect",
+  "spring"
+ ],
+ "tools": [
+  "ball",
+  "force",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-22T12:09:06.397Z",
+ "updatedAt": "2026-10-22T12:09:06.397Z",
+ "level": {
+  "id": "user-a683d5f6",
+  "ball": {
+   "position": [
+    1070,
+    250
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1100,
+    1040
+   ]
+  },
+  "hint": "Try using the TNT to launch yourself into the goal OR destroy the wall and let push yourself.",
+  "name": "You Gotta be SMART ",
+  "limits": {
+   "tntPower": 4000,
+   "tntRadius": 800,
+   "maxPushSpeed": 2450,
+   "tntTriggerSpeed": 1000
+  },
+  "objects": [
+   {
+    "x": 890,
+    "y": 540,
+    "type": "noDropZone",
+    "width": 400,
+    "height": 400
+   },
+   {
+    "type": "spring",
+    "angle": 0,
+    "power": 1200,
+    "width": 120,
+    "position": [
+     1080,
+     100
+    ]
+   },
+   {
+    "x": 970,
+    "y": 175,
+    "type": "glass",
+    "width": 220,
+    "height": 20,
+    "breakSpeed": 700
+   },
+   {
+    "type": "spring",
+    "angle": -3.14,
+    "power": 1200,
+    "width": 120,
+    "position": [
+     1080,
+     370
+    ]
+   },
+   {
+    "type": "polygon",
+    "points": [
+     [
+      900,
+      1010
+     ],
+     [
+      970,
+      1350
+     ],
+     [
+      1230,
+      1170
+     ],
+     [
+      1070,
+      1170
+     ]
+    ]
+   },
+   {
+    "x": 910,
+    "y": 520,
+    "type": "noDropZone",
+    "width": 400,
+    "height": 400
+   },
+   {
+    "x": 1330,
+    "y": 850,
+    "type": "rect",
+    "width": 80,
+    "height": 400,
+    "breakable": true
+   }
+  ],
+  "solution": [
+   "wait:1.5",
+   "tnt:1353,353",
+   "wait:2.1",
+   "tnt:826,513",
+   "wait:2.7",
+   "tnt:1308,758",
+   "wait:3.3",
+   "tnt:900,889",
+   "wait:3.9",
+   "tnt:1290,1038",
+   "wait:5",
+   "force:1762,757",
+   "wait:2.2",
+   "force:1364,2035"
+  ],
+  "inventory": {
+   "tnt": 9,
+   "ball": 1,
+   "force": 7
+  },
+  "schemaVersion": 1
+ }
+}

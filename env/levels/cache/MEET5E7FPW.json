@@ -1,0 +1,87 @@
+{
+ "id": "MEET5E7FPW",
+ "displayId": "MEET5-E7FPW",
+ "url": "https://rollcraft-server.onrender.com/l/MEET5E7FPW",
+ "name": "Short Lines",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "rect"
+ ],
+ "tools": [
+  "force",
+  "line"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:41.580Z",
+ "updatedAt": "2026-10-24T12:16:41.580Z",
+ "level": {
+  "id": "user-0099f17b",
+  "ball": {
+   "position": [
+    100,
+    1300
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1500,
+    700
+   ]
+  },
+  "name": "Short Lines",
+  "limits": {
+   "maxPushSpeed": 950,
+   "maxLineLength": 300
+  },
+  "objects": [
+   {
+    "x": 50,
+    "y": 80,
+    "type": "rect",
+    "width": 340,
+    "height": 1190
+   },
+   {
+    "x": 1050,
+    "y": 720,
+    "type": "rect",
+    "width": 310,
+    "height": 450
+   },
+   {
+    "x": 780,
+    "y": 580,
+    "type": "rect",
+    "width": 210,
+    "height": 720
+   },
+   {
+    "x": 470,
+    "y": 670,
+    "type": "rect",
+    "width": 260,
+    "height": 450
+   }
+  ],
+  "solution": [
+   "wait:2.8",
+   "line:354,1301,371,1309,388,1309,407,1309,424,1309,440,1302,457,1293,473,1285,491,1279,507,1273,523,1265,539,1257,553,1246,567,1234,581,1224,597,1214,611,1206",
+   "wait:5",
+   "line:505,1262,522,1266,539,1271,558,1279,578,1285,597,1290,616,1293,633,1296,653,1301,669,1306,683,1314,699,1323,718,1331,736,1335,763,1343,782,1345,791,1347",
+   "wait:5",
+   "line:376,1326,395,1330,415,1330,434,1330,452,1330,470,1330,487,1330,507,1330,524,1330,541,1329,558,1329,577,1326,599,1326,620,1326,636,1326",
+   "wait:5",
+   "force:938,104"
+  ],
+  "inventory": {
+   "line": 8,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

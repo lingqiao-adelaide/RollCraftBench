@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-10",
+  "name": "Rocket",
+  "howItWorks": "Rocket: Bumping the rocket makes it fly fast and smash through obstacles.",
+  "hint": "Touch the rocket to shoot it through the walls, then roll the ball into the GOAL!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1070,
+      260
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 1000
+  },
+  "objects": [
+    {
+      "x": 790,
+      "y": 85,
+      "type": "glass",
+      "width": 160,
+      "height": 875,
+      "breakSpeed": 700
+    },
+    {
+      "x": 1210,
+      "y": 90,
+      "type": "rect",
+      "width": 180,
+      "height": 890,
+      "breakable": true
+    },
+    {
+      "type": "rocket",
+      "angle": 0,
+      "position": [
+        420,
+        240
+      ]
+    },
+    {
+      "x": 810,
+      "y": 960,
+      "type": "rect",
+      "width": 530,
+      "height": 240
+    }
+  ],
+  "solution": [
+    "wait:2.4",
+    "force:581,814",
+    "wait:2",
+    "force:796,605",
+    "force:-60,998"
+  ],
+  "inventory": {
+    "force": 3
+  }
+}

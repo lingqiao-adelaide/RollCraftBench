@@ -1,0 +1,98 @@
+{
+ "id": "K1BHYGRJGV",
+ "displayId": "K1BHY-GRJGV",
+ "url": "https://rollcraft-server.onrender.com/l/K1BHYGRJGV",
+ "name": "Glass Wall Rocket",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "rect",
+  "rocket"
+ ],
+ "tools": [
+  "force"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-19T00:55:35.655Z",
+ "updatedAt": "2026-10-19T00:55:35.655Z",
+ "level": {
+  "id": "user-4707c0f0",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1960,
+    850
+   ]
+  },
+  "name": "Glass Wall Rocket",
+  "limits": {
+   "maxPushSpeed": 2750
+  },
+  "objects": [
+   {
+    "x": 530,
+    "y": 70,
+    "type": "rect",
+    "width": 310,
+    "height": 1180,
+    "breakable": true
+   },
+   {
+    "x": 850,
+    "y": 75,
+    "type": "glass",
+    "width": 270,
+    "height": 1135,
+    "breakSpeed": 700
+   },
+   {
+    "x": 1130,
+    "y": 110,
+    "type": "rect",
+    "width": 310,
+    "height": 1120,
+    "breakable": true
+   },
+   {
+    "x": 1480,
+    "y": 115,
+    "type": "glass",
+    "width": 170,
+    "height": 1095,
+    "breakSpeed": 700
+   },
+   {
+    "type": "rocket",
+    "angle": -0.17,
+    "position": [
+     370,
+     720
+    ]
+   }
+  ],
+  "solution": [
+   "wait:3.2",
+   "force:-572,2690",
+   "wait:2.2",
+   "force:623,2678",
+   "wait:2.6",
+   "force:2746,145",
+   "wait:1.9",
+   "force:-154,2746"
+  ],
+  "inventory": {
+   "force": 7
+  },
+  "schemaVersion": 1
+ }
+}

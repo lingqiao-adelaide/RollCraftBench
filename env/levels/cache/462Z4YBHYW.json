@@ -1,0 +1,99 @@
+{
+ "id": "462Z4YBHYW",
+ "displayId": "462Z4-YBHYW",
+ "url": "https://rollcraft-server.onrender.com/l/462Z4YBHYW",
+ "name": "Tunnel and Cart",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "cart",
+  "noDropZone",
+  "rect"
+ ],
+ "tools": [
+  "ball",
+  "force",
+  "line"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-17T08:36:28.630Z",
+ "updatedAt": "2026-10-17T08:36:28.630Z",
+ "level": {
+  "id": "user-967bc7f3",
+  "ball": {
+   "position": [
+    80,
+    130
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1470,
+    300
+   ]
+  },
+  "name": "Tunnel and Cart",
+  "limits": {
+   "maxLineLength": 1350
+  },
+  "objects": [
+   {
+    "type": "cart",
+    "width": 260,
+    "position": [
+     940,
+     360
+    ],
+    "wheelRadius": 24
+   },
+   {
+    "x": 730,
+    "y": 80,
+    "type": "rect",
+    "width": 550,
+    "height": 230
+   },
+   {
+    "x": 730,
+    "y": 400,
+    "type": "rect",
+    "width": 550,
+    "height": 260
+   },
+   {
+    "x": 1290,
+    "y": 500,
+    "type": "rect",
+    "width": 750,
+    "height": 140
+   },
+   {
+    "x": 1270,
+    "y": 90,
+    "type": "noDropZone",
+    "width": 780,
+    "height": 420
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "ball:1180,353",
+   "wait:4.8",
+   "line:340,84,331,103,335,138,337,164,340,192,342,221,344,243,345,264,345,280,345,299,345,316,345,335,345,353,345,369,345,401,345,434,345,465,345,490,345,514,345,539,345,557,345,576,344,595,349,578,360,558,373,535,388,516,406,498,425,477,448,456,471,438,491,426,509,415,526,408,547,402,565,393,580,384,595,377,615,369,634,363,649,357,667,348,686,342,705,338,722,334,740,331,758,330",
+   "wait:5",
+   "force:382,1306",
+   "wait:5",
+   "force:1800,11"
+  ],
+  "inventory": {
+   "ball": 1,
+   "line": 2,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

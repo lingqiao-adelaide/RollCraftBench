@@ -1,0 +1,4 @@
+# Claude backend
+anthropic>=2.14
+# OpenAI-compatible backend (open VLMs via vLLM/SGLang, or OpenAI) — optional
+openai>=1.60

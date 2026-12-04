@@ -1,0 +1,122 @@
+{
+ "id": "722VBA05GZ",
+ "displayId": "722VB-A05GZ",
+ "url": "https://rollcraft-server.onrender.com/l/722VBA05GZ",
+ "name": "Two-ball Relay",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "noDropZone",
+  "polygon",
+  "rect"
+ ],
+ "tools": [
+  "ball",
+  "force",
+  "line",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-19T12:57:01.533Z",
+ "updatedAt": "2026-10-19T12:57:01.533Z",
+ "level": {
+  "id": "user-c37f449a",
+  "ball": {
+   "position": [
+    90,
+    1290
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    90,
+    530
+   ]
+  },
+  "name": "Two-ball Relay",
+  "objects": [
+   {
+    "x": 10,
+    "y": 1350,
+    "type": "rect",
+    "width": 910,
+    "height": 60
+   },
+   {
+    "x": 0,
+    "y": 1160,
+    "type": "rect",
+    "width": 700,
+    "height": 70
+   },
+   {
+    "x": 700,
+    "y": 1185,
+    "type": "glass",
+    "width": 130,
+    "height": 45,
+    "breakSpeed": 700
+   },
+   {
+    "x": 830,
+    "y": 880,
+    "type": "rect",
+    "width": 90,
+    "height": 470
+   },
+   {
+    "x": 180,
+    "y": 760,
+    "type": "rect",
+    "width": 760,
+    "height": 110
+   },
+   {
+    "type": "polygon",
+    "points": [
+     [
+      630,
+      880
+     ],
+     [
+      820,
+      880
+     ],
+     [
+      820,
+      980
+     ]
+    ]
+   },
+   {
+    "x": 0,
+    "y": 90,
+    "type": "noDropZone",
+    "width": 310,
+    "height": 1050
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "line:578,916,592,927,592,948,602,973,606,989,607,1009,607,1027,607,1044,607,1063,608,1081,615,1096,626,1109,644,1109,659,1105,676,1103,694,1102,712,1102,729,1106,745,1110,762,1113,780,1113,798,1113,817,1113",
+   "wait:5",
+   "ball:786,1151",
+   "wait:2.9",
+   "tnt:762,1306",
+   "wait:5",
+   "force:1800,40"
+  ],
+  "inventory": {
+   "tnt": 1,
+   "ball": 1,
+   "line": 1,
+   "force": 1
+  },
+  "schemaVersion": 1
+ }
+}

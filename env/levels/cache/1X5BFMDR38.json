@@ -1,0 +1,76 @@
+{
+ "id": "1X5BFMDR38",
+ "displayId": "1X5BF-MDR38",
+ "url": "https://rollcraft-server.onrender.com/l/1X5BFMDR38",
+ "name": "Slow is fast",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "cart",
+  "glass",
+  "slowZone"
+ ],
+ "tools": [
+  "force"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:19.942Z",
+ "updatedAt": "2026-10-24T12:16:19.942Z",
+ "level": {
+  "id": "user-80177bc4",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1340,
+    1170
+   ]
+  },
+  "name": "Slow is fast",
+  "objects": [
+   {
+    "x": 590,
+    "y": 85,
+    "type": "glass",
+    "width": 820,
+    "height": 205,
+    "breakSpeed": 700
+   },
+   {
+    "type": "cart",
+    "width": 260,
+    "position": [
+     880,
+     340
+    ],
+    "wheelRadius": 24
+   },
+   {
+    "x": 760,
+    "y": 610,
+    "type": "slowZone",
+    "width": 320,
+    "height": 260,
+    "strength": 3
+   }
+  ],
+  "solution": [
+   "wait:2.4",
+   "force:842,1591",
+   "wait:2.8",
+   "force:258,1781"
+  ],
+  "inventory": {
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

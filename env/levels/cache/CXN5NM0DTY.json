@@ -1,0 +1,74 @@
+{
+ "id": "CXN5NM0DTY",
+ "displayId": "CXN5N-M0DTY",
+ "url": "https://rollcraft-server.onrender.com/l/CXN5NM0DTY",
+ "name": "Break Glass",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "rect"
+ ],
+ "tools": [
+  "force"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:46.514Z",
+ "updatedAt": "2026-10-24T12:16:46.514Z",
+ "level": {
+  "id": "user-f2f3dac4",
+  "ball": {
+   "radius": 29,
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1610,
+    380
+   ]
+  },
+  "name": "Break Glass",
+  "limits": {
+   "maxPushSpeed": 2550
+  },
+  "objects": [
+   {
+    "x": 1040,
+    "y": 90,
+    "type": "rect",
+    "width": 400,
+    "height": 460
+   },
+   {
+    "x": 1410,
+    "y": 555,
+    "type": "glass",
+    "width": 440,
+    "height": 55,
+    "breakSpeed": 1300
+   },
+   {
+    "x": 1790,
+    "y": 90,
+    "type": "rect",
+    "width": 240,
+    "height": 460
+   }
+  ],
+  "solution": [
+   "wait:2.8",
+   "force:1113,2294"
+  ],
+  "inventory": {
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

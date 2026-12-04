@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-11",
+  "name": "Spring",
+  "howItWorks": "Spring: Pressing down on the spring makes things bounce high into the air!",
+  "hint": "Roll onto the spring, then push straight down to bounce straight up into the GOAL!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1500,
+      700
+    ]
+  },
+  "objects": [
+    {
+      "type": "spring",
+      "angle": 0,
+      "power": 2500,
+      "width": 190,
+      "position": [
+        1500,
+        110
+      ]
+    },
+    {
+      "x": 1190,
+      "y": 290,
+      "type": "rect",
+      "width": 150,
+      "height": 800
+    },
+    {
+      "x": 1670,
+      "y": 290,
+      "type": "rect",
+      "width": 190,
+      "height": 860
+    }
+  ],
+  "solution": [
+    "wait:2.5",
+    "force:1777,287",
+    "wait:1.8",
+    "force:1742,453"
+  ],
+  "inventory": {
+    "force": 3
+  }
+}

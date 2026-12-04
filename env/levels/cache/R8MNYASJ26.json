@@ -1,0 +1,125 @@
+{
+ "id": "R8MNYASJ26",
+ "displayId": "R8MNY-ASJ26",
+ "url": "https://rollcraft-server.onrender.com/l/R8MNYASJ26",
+ "name": "Spring First Show",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "polygon",
+  "rect",
+  "spring"
+ ],
+ "tools": [
+  "force",
+  "line"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:36.413Z",
+ "updatedAt": "2026-10-24T12:16:36.413Z",
+ "level": {
+  "id": "user-2e59cfc4",
+  "ball": {
+   "position": [
+    660,
+    1180
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1710,
+    800
+   ]
+  },
+  "name": "Spring First Show",
+  "objects": [
+   {
+    "x": 1160,
+    "y": 300,
+    "type": "rect",
+    "width": 90,
+    "height": 610,
+    "breakable": true
+   },
+   {
+    "x": 1190,
+    "y": 920,
+    "type": "rect",
+    "width": 840,
+    "height": 90
+   },
+   {
+    "x": 860,
+    "y": 510,
+    "type": "rect",
+    "width": 300,
+    "height": 200
+   },
+   {
+    "type": "polygon",
+    "points": [
+     [
+      520,
+      430
+     ],
+     [
+      120,
+      430
+     ],
+     [
+      120,
+      630
+     ]
+    ]
+   },
+   {
+    "x": 590,
+    "y": 1080,
+    "type": "rect",
+    "width": 400,
+    "height": 40
+   },
+   {
+    "type": "spring",
+    "angle": 0,
+    "power": 2200,
+    "width": 180,
+    "position": [
+     1710,
+     100
+    ]
+   },
+   {
+    "x": 1500,
+    "y": 310,
+    "type": "rect",
+    "width": 90,
+    "height": 590,
+    "breakable": true
+   },
+   {
+    "x": 1850,
+    "y": 310,
+    "type": "rect",
+    "width": 80,
+    "height": 590,
+    "breakable": true
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "force:-1778,-280",
+   "wait:4.1",
+   "force:323,991"
+  ],
+  "inventory": {
+   "line": 3,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

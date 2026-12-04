@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-08",
+  "name": "Glass",
+  "howItWorks": "Glass: Fragile glass that breaks when hit hard!",
+  "hint": "Push hard to break the glass, then push the ball back into the GOAL!",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1250,
+      310
+    ]
+  },
+  "objects": [
+    {
+      "x": 920,
+      "y": 85,
+      "type": "glass",
+      "width": 130,
+      "height": 465,
+      "breakSpeed": 700
+    },
+    {
+      "x": 1040,
+      "y": 545,
+      "type": "glass",
+      "width": 520,
+      "height": 155,
+      "breakSpeed": 700
+    },
+    {
+      "x": 1490,
+      "y": 95,
+      "type": "glass",
+      "width": 160,
+      "height": 445,
+      "breakSpeed": 700
+    }
+  ],
+  "solution": [
+    "wait:2.6",
+    "force:1713,552",
+    "wait:1.5",
+    "force:-1589,846"
+  ],
+  "inventory": {
+    "force": 2
+  }
+}

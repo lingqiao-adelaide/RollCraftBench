@@ -1,0 +1,82 @@
+{
+ "id": "SR6H80C84M",
+ "displayId": "SR6H8-0C84M",
+ "url": "https://rollcraft-server.onrender.com/l/SR6H80C84M",
+ "name": "Escape the Trap",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "polygon"
+ ],
+ "tools": [
+  "force",
+  "line"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:22.926Z",
+ "updatedAt": "2026-10-24T12:16:22.926Z",
+ "level": {
+  "id": "user-ae83e541",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1500,
+    700
+   ]
+  },
+  "name": "Escape the Trap",
+  "limits": {
+   "maxPushSpeed": 1500,
+   "maxLineLength": 950
+  },
+  "objects": [
+   {
+    "type": "polygon",
+    "points": [
+     [
+      660,
+      80
+     ],
+     [
+      1160,
+      80
+     ],
+     [
+      1030,
+      840
+     ],
+     [
+      270,
+      600
+     ]
+    ]
+   }
+  ],
+  "solution": [
+   "wait:3.1",
+   "line:3,399,45,416,66,416,93,424,121,432,143,441,149,423,144,399,145,369,145,352,145,335,145,317,145,301,145,281,146,264,149,247,153,218,157,194,163,176,171,157,178,136,186,113,191,88",
+   "wait:5",
+   "force:-246,1480",
+   "wait:2.2",
+   "line:355,636,354,671,358,704,363,723,368,739,376,764,388,774,418,774,434,774,451,774,480,777,509,781,534,783,554,787,573,788,592,790,614,791,633,792,652,792",
+   "wait:4.5",
+   "force:645,1354",
+   "wait:3",
+   "force:-747,1301"
+  ],
+  "inventory": {
+   "line": 2,
+   "force": 3
+  },
+  "schemaVersion": 1
+ }
+}

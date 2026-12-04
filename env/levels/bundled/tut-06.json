@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-06",
+  "name": "Place the blue ball",
+  "howItWorks": "Extra Ball & No-Drop Zone: Tap to add a new ball. You cannot drop anything inside the red striped area.",
+  "hint": "Drop your ball onto the slope outside the red zone, and let it roll down into the GOAL!",
+  "goal": {
+    "radius": 100,
+    "position": [
+      1420,
+      390
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 200
+  },
+  "objects": [
+    {
+      "type": "polygon",
+      "points": [
+        [
+          1310,
+          480
+        ],
+        [
+          670,
+          500
+        ],
+        [
+          690,
+          1080
+        ]
+      ]
+    },
+    {
+      "x": 1190,
+      "y": 90,
+      "type": "noDropZone",
+      "width": 520,
+      "height": 1400
+    }
+  ],
+  "solution": [
+    "wait:1.8",
+    "ball:933,1024"
+  ],
+  "inventory": {
+    "ball": 1
+  }
+}

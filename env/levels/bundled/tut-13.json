@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-13",
+  "name": "Clock",
+  "howItWorks": "Clock: A 5-second timer that triggers items next to it when time is up!",
+  "hint": "Place an upward rocket under the GOAL with a clock next to it, then wait for it to break the glass!",
+  "goal": {
+    "radius": 100,
+    "position": [
+      1220,
+      430
+    ]
+  },
+  "objects": [
+    {
+      "x": 870,
+      "y": 100,
+      "type": "rect",
+      "width": 130,
+      "height": 620
+    },
+    {
+      "x": 1410,
+      "y": 90,
+      "type": "rect",
+      "width": 210,
+      "height": 630
+    },
+    {
+      "x": 890,
+      "y": 725,
+      "type": "glass",
+      "width": 690,
+      "height": 125,
+      "breakSpeed": 700
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1020,
+        880
+      ],
+      "pushable": false
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1480,
+        930
+      ],
+      "pushable": false
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1140,
+        960
+      ],
+      "pushable": false
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1280,
+        970
+      ],
+      "pushable": false
+    },
+    {
+      "type": "ball",
+      "radius": 30,
+      "position": [
+        1420,
+        960
+      ],
+      "pushable": false
+    }
+  ],
+  "solution": [
+    "wait:3.2",
+    "rocket:1214,228,90",
+    "wait:5",
+    "clock:1322,231"
+  ],
+  "inventory": {
+    "clock": 1,
+    "rocket": 1
+  }
+}

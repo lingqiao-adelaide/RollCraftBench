@@ -1,0 +1,121 @@
+{
+ "id": "B3A1JTWCYY",
+ "displayId": "B3A1J-TWCYY",
+ "url": "https://rollcraft-server.onrender.com/l/B3A1JTWCYY",
+ "name": "Good timing of explosions",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 2,
+ "objectTypes": [
+  "cart",
+  "glass",
+  "polygon",
+  "rect"
+ ],
+ "tools": [
+  "ball",
+  "clock",
+  "force",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-25T13:52:35.351Z",
+ "updatedAt": "2026-10-25T14:01:57.089Z",
+ "level": {
+  "id": "user-e184686e",
+  "goal": {
+   "radius": 100,
+   "position": [
+    1750,
+    610
+   ]
+  },
+  "name": "Good timing of explosions ",
+  "limits": {
+   "tntPower": 2600,
+   "tntRadius": 350,
+   "clockSeconds": 4,
+   "tntTriggerSpeed": 320
+  },
+  "objects": [
+   {
+    "x": 200,
+    "y": 560,
+    "type": "rect",
+    "width": 590,
+    "height": 120
+   },
+   {
+    "type": "cart",
+    "width": 180,
+    "position": [
+     300,
+     520
+    ],
+    "wheelRadius": 44
+   },
+   {
+    "x": 910,
+    "y": 650,
+    "type": "rect",
+    "width": 930,
+    "height": 380
+   },
+   {
+    "type": "polygon",
+    "points": [
+     [
+      250,
+      430
+     ],
+     [
+      1840,
+      350
+     ],
+     [
+      1770,
+      500
+     ]
+    ]
+   },
+   {
+    "x": 10,
+    "y": 230,
+    "type": "rect",
+    "width": 300,
+    "height": 200
+   },
+   {
+    "x": 120,
+    "y": 445,
+    "type": "glass",
+    "width": 80,
+    "height": 515,
+    "breakSpeed": 700
+   }
+  ],
+  "solution": [
+   "wait:2.5",
+   "tnt:80,512",
+   "wait:3.2",
+   "tnt:87,615",
+   "wait:5",
+   "ball:441,521",
+   "wait:2.9",
+   "tnt:856,647",
+   "wait:5",
+   "clock:80,755",
+   "wait:5",
+   "clock:819,776"
+  ],
+  "inventory": {
+   "tnt": 5,
+   "ball": 1,
+   "clock": 2,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

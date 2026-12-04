@@ -1,0 +1,9 @@
+node_modules/
+agent/.venv/
+__pycache__/
+runs/*
+!runs/.gitkeep
+results/
+.DS_Store
+deepseek_key.txt
+*_key.txt

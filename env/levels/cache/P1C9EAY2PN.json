@@ -1,0 +1,109 @@
+{
+ "id": "P1C9EAY2PN",
+ "displayId": "P1C9E-AY2PN",
+ "url": "https://rollcraft-server.onrender.com/l/P1C9EAY2PN",
+ "name": "Hidden Behind Glass",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "glass",
+  "rect"
+ ],
+ "tools": [
+  "force",
+  "line",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:44.169Z",
+ "updatedAt": "2026-10-24T12:16:44.169Z",
+ "level": {
+  "id": "user-d52baf67",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1220,
+    170
+   ]
+  },
+  "name": "Hidden Behind Glass",
+  "limits": {
+   "tntFuse": 5,
+   "maxPushSpeed": 3000,
+   "maxLineLength": 1550,
+   "maxRopeLength": 4000
+  },
+  "objects": [
+   {
+    "x": 910,
+    "y": 70,
+    "type": "rect",
+    "width": 190,
+    "height": 250
+   },
+   {
+    "x": 910,
+    "y": 1020,
+    "type": "rect",
+    "width": 580,
+    "height": 120
+   },
+   {
+    "x": 950,
+    "y": 320,
+    "type": "rect",
+    "width": 60,
+    "height": 400
+   },
+   {
+    "x": 350,
+    "y": 80,
+    "type": "rect",
+    "width": 550,
+    "height": 1250
+   },
+   {
+    "x": 1400,
+    "y": 300,
+    "type": "rect",
+    "width": 60,
+    "height": 710
+   },
+   {
+    "x": 1485,
+    "y": 90,
+    "type": "glass",
+    "width": 30,
+    "height": 300,
+    "breakSpeed": 700
+   }
+  ],
+  "solution": [
+   "wait:1.9",
+   "tnt:1407,159",
+   "wait:5",
+   "line:1685,101,1701,118,1721,134,1739,147,1755,158,1771,169,1792,186,1810,200,1826,211,1842,223,1858,235,1874,248,1891,263,1907,277,1922,296,1933,310,1947,328,1961,345,1972,360,1982,375,1992,388,2000,403,2007,419,2013,437,2017,454,2020,474,2024,489,2032,504",
+   "wait:5",
+   "line:849,1372,868,1378,886,1379,908,1381,932,1384,951,1387,968,1388,989,1389,1006,1389,1024,1387,1043,1382,1065,1379,1088,1373,1113,1365,1131,1356,1150,1349,1175,1338,1202,1326,1228,1313,1255,1302,1280,1293,1302,1282,1321,1272,1338,1262,1352,1252,1371,1240,1386,1231,1401,1222,1413,1211,1425,1197",
+   "wait:5",
+   "force:-941,2849",
+   "wait:1.7",
+   "force:2910,728"
+  ],
+  "inventory": {
+   "tnt": 1,
+   "line": 2,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

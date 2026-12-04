@@ -1,0 +1,113 @@
+{
+ "id": "EXNH8N1070",
+ "displayId": "EXNH8-N1070",
+ "url": "https://rollcraft-server.onrender.com/l/EXNH8N1070",
+ "name": "Chain Reactions",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "noDropZone",
+  "rect",
+  "tnt"
+ ],
+ "tools": [
+  "ball",
+  "force"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-19T11:09:30.442Z",
+ "updatedAt": "2026-10-19T11:09:30.442Z",
+ "level": {
+  "id": "user-23bebe0b",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1770,
+    990
+   ]
+  },
+  "hint": "Put an extra ball on the platform and set off the TNT.\n",
+  "name": "Chain Reactions",
+  "limits": {
+   "maxPushSpeed": 800
+  },
+  "objects": [
+   {
+    "type": "tnt",
+    "position": [
+     420,
+     210
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     590,
+     410
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     790,
+     550
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     1300,
+     970
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     1000,
+     730
+    ]
+   },
+   {
+    "type": "tnt",
+    "position": [
+     1150,
+     860
+    ]
+   },
+   {
+    "x": 1350,
+    "y": 710,
+    "type": "rect",
+    "width": 300,
+    "height": 200
+   },
+   {
+    "x": 1520,
+    "y": 90,
+    "type": "noDropZone",
+    "width": 440,
+    "height": 1410
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "ball:1465,993",
+   "wait:3.2",
+   "force:582,549"
+  ],
+  "inventory": {
+   "ball": 1,
+   "force": 2
+  },
+  "schemaVersion": 1
+ }
+}

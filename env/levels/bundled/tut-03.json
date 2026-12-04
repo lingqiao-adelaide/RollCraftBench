@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-03",
+  "name": "Seesaw and Heavy Block",
+  "howItWorks": "Heavy Block: A heavy block that drops down with great force.",
+  "hint": "Drop the block on the left end of the seesaw to pop the ball up into the GOAL!",
+  "ball": {
+    "position": [
+      1340,
+      360
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1410,
+      1370
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 1800
+  },
+  "objects": [
+    {
+      "type": "seesaw",
+      "pivot": [
+        910,
+        300
+      ],
+      "leftArm": 300,
+      "rightArm": 600,
+      "lowerLimit": -0.4,
+      "upperLimit": -0.05
+    }
+  ],
+  "solution": [
+    "wait:2.6",
+    "block:622,1111"
+  ],
+  "inventory": {
+    "block": 1,
+    "force": 1
+  }
+}

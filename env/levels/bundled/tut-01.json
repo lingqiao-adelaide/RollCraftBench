@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-01",
+  "name": "Push",
+  "howItWorks": "Push: Tap to choose, then drag back from the ball to aim and launch!",
+  "hint": "Drag the red ball toward the green GOAL and let go!",
+  "ball": {
+    "position": [
+      880,
+      140
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1500,
+      700
+    ]
+  },
+  "solution": [
+    "wait:4.5",
+    "force:1123,1407"
+  ],
+  "inventory": {
+    "force": 2
+  }
+}

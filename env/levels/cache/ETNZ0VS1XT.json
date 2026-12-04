@@ -1,0 +1,72 @@
+{
+ "id": "ETNZ0VS1XT",
+ "displayId": "ETNZ0-VS1XT",
+ "url": "https://rollcraft-server.onrender.com/l/ETNZ0VS1XT",
+ "name": "Rocket Machine/Car",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 2,
+ "objectTypes": [
+  "rect"
+ ],
+ "tools": [
+  "clock",
+  "force",
+  "line",
+  "rocket"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-19T11:26:58.116Z",
+ "updatedAt": "2026-10-19T11:38:38.238Z",
+ "level": {
+  "id": "user-0d3f6beb",
+  "ball": {
+   "position": [
+    280,
+    350
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1750,
+    260
+   ]
+  },
+  "hint": "\n",
+  "name": "Rocket Machine/Car",
+  "limits": {
+   "rocketSpeed": 2200,
+   "maxPushSpeed": 550,
+   "maxLineLength": 2000
+  },
+  "objects": [
+   {
+    "x": 90,
+    "y": 220,
+    "type": "rect",
+    "width": 400,
+    "height": 100
+   }
+  ],
+  "solution": [
+   "wait:5",
+   "line:552,98,551,114,551,134,551,155,551,184,551,210,551,229,547,245,543,263,541,283,541,302,541,319,559,323,566,308,575,294,590,280,607,272,625,267,642,259,662,249,681,248,700,248,716,248,732,259,743,276,751,294,760,314,767,330,777,351,783,367,792,386,799,401,815,409,830,401,840,382,844,366,850,348,856,332,862,315,867,295,871,277,878,261,887,248,901,235,911,218,918,202,933,190,953,190,977,190,1005,193,1021,200,1037,205,1053,210,1082,214,1106,214,1123,214,1137,202,1137,184,1121,158,1106,145,1086,127,1066,111,1051,97,1039,86",
+   "wait:5",
+   "rocket:771,153,0",
+   "wait:5",
+   "force:542,92",
+   "wait:4.6",
+   "clock:613,157"
+  ],
+  "inventory": {
+   "line": 2,
+   "clock": 1,
+   "force": 1,
+   "rocket": 1
+  },
+  "schemaVersion": 1
+ }
+}

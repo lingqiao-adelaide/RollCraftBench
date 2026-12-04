@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-02",
+  "name": "Draw a line",
+  "howItWorks": "Draw Line: Draw straight on the paper to make ramps, bridges, or walls.",
+  "hint": "Draw a bridge over the gap, then switch to \"Push\" to roll across!",
+  "ball": {
+    "position": [
+      570,
+      340
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1770,
+      390
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 1300,
+    "maxLineLength": 1100
+  },
+  "objects": [
+    {
+      "x": 400,
+      "y": 80,
+      "type": "rect",
+      "width": 400,
+      "height": 210
+    },
+    {
+      "x": 1350,
+      "y": 80,
+      "type": "rect",
+      "width": 300,
+      "height": 200
+    }
+  ],
+  "solution": [
+    "wait:4.1",
+    "line:759,355,797,342,820,346,836,351,852,355,869,359,885,362,901,365,930,367,956,369,980,369,1005,369,1028,369,1048,369,1067,369,1091,370,1107,371,1139,374,1155,375,1173,375,1205,377,1233,377,1261,377,1287,377,1314,377,1340,377,1367,377,1389,374,1405,370,1419,362",
+    "wait:5",
+    "force:1159,588"
+  ],
+  "inventory": {
+    "line": 1,
+    "force": 1
+  }
+}

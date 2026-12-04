@@ -1,0 +1,109 @@
+{
+ "id": "460MNSY8FV",
+ "displayId": "460MN-SY8FV",
+ "url": "https://rollcraft-server.onrender.com/l/460MNSY8FV",
+ "name": "TNT Dominoes",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "cart",
+  "rect"
+ ],
+ "tools": [
+  "ball",
+  "force",
+  "line",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:30.982Z",
+ "updatedAt": "2026-10-24T12:16:30.982Z",
+ "level": {
+  "id": "user-1632d2ab",
+  "ball": {
+   "position": [
+    80,
+    1230
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1220,
+    630
+   ]
+  },
+  "name": "TNT Dominoes",
+  "limits": {
+   "maxLineLength": 1350
+  },
+  "objects": [
+   {
+    "x": 30,
+    "y": 1110,
+    "type": "rect",
+    "width": 760,
+    "height": 70
+   },
+   {
+    "x": 10,
+    "y": 1330,
+    "type": "rect",
+    "width": 1020,
+    "height": 60
+   },
+   {
+    "x": 200,
+    "y": 820,
+    "type": "rect",
+    "width": 860,
+    "height": 90
+   },
+   {
+    "x": 1070,
+    "y": 830,
+    "type": "rect",
+    "width": 210,
+    "height": 530
+   },
+   {
+    "x": 40,
+    "y": 420,
+    "type": "rect",
+    "width": 1560,
+    "height": 120
+   },
+   {
+    "type": "cart",
+    "width": 260,
+    "position": [
+     320,
+     610
+    ],
+    "wheelRadius": 24
+   }
+  ],
+  "solution": [
+   "wait:4.7",
+   "tnt:946,1018",
+   "wait:5",
+   "ball:852,969",
+   "wait:4.2",
+   "tnt:112,619",
+   "wait:5",
+   "ball:656,650",
+   "wait:3.8",
+   "force:1322,24"
+  ],
+  "inventory": {
+   "tnt": 2,
+   "ball": 2,
+   "line": 1,
+   "force": 1
+  },
+  "schemaVersion": 1
+ }
+}

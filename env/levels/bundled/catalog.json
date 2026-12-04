@@ -1,0 +1,24 @@
+{
+  "worlds": [
+    {
+      "id": "w01",
+      "name": "Tutorial",
+      "levels": [
+        "tut-01",
+        "tut-02",
+        "tut-03",
+        "tut-04",
+        "tut-05",
+        "tut-06",
+        "tut-07",
+        "tut-08",
+        "tut-09",
+        "tut-10",
+        "tut-11",
+        "tut-12",
+        "tut-13",
+        "tut-14"
+      ]
+    }
+  ]
+}

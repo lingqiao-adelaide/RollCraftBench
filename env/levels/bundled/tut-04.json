@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "tut-04",
+  "name": "Push at the right angle",
+  "howItWorks": "Angle Control: You have extra pushes! The aiming angle decides how high and far the ball hops.",
+  "hint": "Aim and push carefully to hop up the steps one by one into the GOAL.",
+  "ball": {
+    "position": [
+      260,
+      110
+    ]
+  },
+  "goal": {
+    "radius": 100,
+    "position": [
+      1300,
+      590
+    ]
+  },
+  "limits": {
+    "maxPushSpeed": 1000
+  },
+  "objects": [
+    {
+      "x": 590,
+      "y": 80,
+      "type": "rect",
+      "width": 300,
+      "height": 200
+    },
+    {
+      "x": 890,
+      "y": 90,
+      "type": "rect",
+      "width": 370,
+      "height": 420
+    }
+  ],
+  "solution": [
+    "wait:2.7",
+    "force:678,735",
+    "wait:1.6",
+    "force:405,914",
+    "wait:1.9",
+    "force:146,989",
+    "wait:1.9",
+    "force:888,460"
+  ],
+  "inventory": {
+    "force": 4
+  }
+}

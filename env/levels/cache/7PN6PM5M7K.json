@@ -1,0 +1,75 @@
+{
+ "id": "7PN6PM5M7K",
+ "displayId": "7PN6P-M5M7K",
+ "url": "https://rollcraft-server.onrender.com/l/7PN6PM5M7K",
+ "name": "Exploded Wall",
+ "kind": "level",
+ "levelCount": 1,
+ "version": 1,
+ "objectTypes": [
+  "rect"
+ ],
+ "tools": [
+  "force",
+  "line",
+  "tnt"
+ ],
+ "hasSnapshot": true,
+ "public": true,
+ "official": true,
+ "createdAt": "2026-10-24T12:16:33.744Z",
+ "updatedAt": "2026-10-24T12:16:33.744Z",
+ "level": {
+  "id": "user-90380f46",
+  "ball": {
+   "position": [
+    260,
+    110
+   ]
+  },
+  "goal": {
+   "radius": 100,
+   "position": [
+    1500,
+    700
+   ]
+  },
+  "name": "Exploded Wall",
+  "objects": [
+   {
+    "x": 960,
+    "y": 90,
+    "type": "rect",
+    "width": 300,
+    "height": 580,
+    "breakable": true
+   },
+   {
+    "x": 1040,
+    "y": 670,
+    "type": "rect",
+    "width": 100,
+    "height": 530,
+    "breakable": true
+   }
+  ],
+  "solution": [
+   "wait:3.1",
+   "tnt:923,746",
+   "wait:5",
+   "force:1187,1353",
+   "wait:4.8",
+   "line:945,474,911,470,890,470,864,470,830,464,814,461,796,459,779,457,762,456,745,453,727,452,711,450,680,447,657,444,641,444,624,444,602,444,585,441,568,439,557,418,553,394,545,364,539,335,534,308,534,283,534,259,534,239,532,223,520,206,507,194,495,177,490,159,488,141,488,125,488,106",
+   "wait:5",
+   "force:1124,1406",
+   "wait:5",
+   "force:-1053,1460"
+  ],
+  "inventory": {
+   "tnt": 1,
+   "line": 1,
+   "force": 3
+  },
+  "schemaVersion": 1
+ }
+}
