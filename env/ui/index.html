@@ -32,34 +32,13 @@
         <div class="form" id="config-form"></div>
       </details>
 
-      <details id="agent-box">
-        <summary>Agent</summary>
-        <div class="form">
-          <label>Backend
-            <select id="agent-backend">
-              <option value="anthropic">Claude (Anthropic API)</option>
-              <option value="claude-code">Claude Code (your claude login, low cost)</option>
-              <option value="deepseek">DeepSeek (key in deepseek_key.txt)</option>
-              <option value="openai">OpenAI-compatible (vLLM, etc.)</option>
-            </select>
-          </label>
-          <label>Model <input id="agent-model" value="claude-opus-5-5" /></label>
-          <label id="effort-row">Effort
-            <select id="agent-effort">
-              <option>low</option><option>medium</option><option selected>high</option><option>xhigh</option><option>max</option>
-            </select>
-          </label>
-          <label id="budget-row" hidden>Budget per episode, USD <input id="agent-budget" type="number" value="0.5" min="0.01" step="0.05" title="The episode stops when the summed cost reaches this" /></label>
-          <label id="base-url-row" hidden>Base URL <input id="agent-base-url" placeholder="http://localhost:8000/v1" /></label>
-          <label id="history-row" hidden>Screenshots kept (0 = all) <input id="agent-history" type="number" value="0" min="0" title="Only the last N screenshots are sent (for small context windows)" /></label>
-        </div>
-      </details>
-
       <div class="buttons">
-        <button id="start-manual">Start (play by hand)</button>
-        <button id="start-agent" class="primary">Start with agent</button>
+        <button id="start-manual" class="primary">Start session</button>
       </div>
       <div id="start-error" class="error"></div>
+      <p class="hint">Play it by hand here, or let your agent play it from Python:
+        <code>Session.attach("&lt;id&gt;")</code> joins the open session; <code>Session.start(level)</code> starts a new one
+        (see <code>agent/examples/template_agent.py</code>). Agents' sessions appear under Runs and play live here.</p>
     </section>
 
     <section class="panel grow">
@@ -81,7 +60,7 @@
         </div>
         <div class="run-actions">
           <label class="toggle" title="The physics already runs at real speed while this view is open. Tick to keep it real-time even when nobody watches."><input type="checkbox" id="realtime" /> Always real-time</label>
-          <button id="attach-agent" class="small">Run agent here</button>
+          <button id="copy-attach" class="small" title="Copy the Python line that lets your agent join this session">Copy Session.attach(…)</button>
           <button id="close-session" class="small">End session</button>
         </div>
       </header>
@@ -139,10 +118,6 @@
             <div id="fn-result" class="result"></div>
           </div>
           <div id="step-detail" class="step-detail"></div>
-          <div id="agent-log-box" hidden>
-            <h3>Agent process <button id="stop-agent" class="small">Stop</button></h3>
-            <pre id="agent-log" class="log"></pre>
-          </div>
         </section>
       </div>
     </div>

@@ -67,6 +67,8 @@ a { color: var(--accent); }
 pre, code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
 pre { background: var(--code); padding: 8px; border-radius: 6px; overflow: auto; max-height: 320px; white-space: pre-wrap; margin: 4px 0; }
 .muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 12.5px; line-height: 1.45; margin: 10px 0 0; }
+.hint code { font-size: 11.5px; background: rgba(0, 0, 0, 0.05); padding: 0 3px; border-radius: 3px; }
 .small-text { font-size: 12px; }
 .error { color: var(--bad); }
 .pad { padding: 8px; }

@@ -41,7 +41,6 @@ const state = {
   manualPoints: [],
   pushBall: null,
   playing: null,
-  agentRunID: null,
 };
 
 // MARK: - Settings form
@@ -148,29 +147,12 @@ function currentLevelRef() {
   return state.chosen ? { source: state.chosen.source, id: state.chosen.id } : null;
 }
 
-function agentSettings() {
-  const backend = $("#agent-backend").value;
-  const a = { backend, model: $("#agent-model").value.trim(), keep_images: Number($("#agent-history").value) || 0 };
-  if (backend === "claude-code") a.budget_usd = Number($("#agent-budget").value) || 0.5;
-  if (backend === "anthropic" || backend === "deepseek" || backend === "claude-code") a.effort = $("#agent-effort").value;
-  if (backend === "openai") a.base_url = $("#agent-base-url").value.trim() || undefined;
-  if (backend === "openai" || backend === "deepseek") a.keep_images = Number($("#agent-history").value) || 0;
-  return a;
-}
-
-async function startSession(withAgent) {
+async function startSession() {
   $("#start-error").textContent = "";
   const level = currentLevelRef();
   if (!level) { $("#start-error").textContent = "Choose a level first."; return; }
   try {
-    const agent = withAgent ? agentSettings() : { backend: "human" };
-    const s = await api("/api/sessions", { method: "POST", body: JSON.stringify({ level, config: readConfig(), agent }) });
-    if (withAgent) {
-      const run = await api(`/api/sessions/${s.session_id}/agent`, { method: "POST", body: JSON.stringify(agent) });
-      state.agentRunID = run.id;
-    } else {
-      state.agentRunID = null;
-    }
+    const s = await api("/api/sessions", { method: "POST", body: JSON.stringify({ level, config: readConfig(), agent: { backend: "human" } }) });
     await refreshRuns();
     await openRun(s.session_id);
   } catch (e) {
@@ -215,7 +197,7 @@ async function openRun(id) {
   $("#agent-live").hidden = true;
   $("#realtime").checked = !!run.config.realtime;
   $("#realtime").disabled = !run.live;
-  $("#attach-agent").hidden = !run.live;
+  $("#copy-attach").hidden = !run.live;
   $("#close-session").hidden = !run.live;
   renderHeader();
   renderSteps();
@@ -223,7 +205,6 @@ async function openRun(id) {
   setupManual();
   if (run.live) openSocket(id);
   setLive(run.live);
-  findAgentRun();
   refreshRuns();
 }
 
@@ -591,18 +572,6 @@ async function sendManual() {
 
 // MARK: - Agent process
 
-async function findAgentRun() {
-  const { agents } = await api("/api/agents").catch(() => ({ agents: [] }));
-  const mine = agents.find((a) => a.session === state.run?.id);
-  state.agentRunID = mine ? mine.id : null;
-  $("#agent-log-box").hidden = !mine;
-  if (mine) {
-    $("#agent-log").textContent = mine.log.join("\n") + (mine.status !== "running" ? `\n[${mine.status}${mine.exitCode !== null ? `, exit ${mine.exitCode}` : ""}]` : "");
-    $("#agent-log").scrollTop = $("#agent-log").scrollHeight;
-    $("#stop-agent").hidden = mine.status !== "running";
-  }
-}
-
 // MARK: - Wiring
 
 async function init() {
@@ -617,40 +586,25 @@ async function init() {
   if (wanted) openRun(wanted).catch((e) => console.warn(e));
   setInterval(refreshRuns, 5000);
   setInterval(updateElapsed, 1000);
-  setInterval(() => { if (state.run?.live || state.agentRunID) findAgentRun(); }, 2000);
 
   document.querySelectorAll("#source-tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#source-tabs button").forEach((x) => x.classList.toggle("on", x === b));
     state.source = b.dataset.source;
     loadLevels();
   }));
-  $("#agent-backend").addEventListener("change", () => {
-    const backend = $("#agent-backend").value;
-    const compat = backend === "openai" || backend === "deepseek";
-    $("#base-url-row").hidden = backend !== "openai";
-    $("#history-row").hidden = !compat;
-    $("#effort-row").hidden = backend !== "anthropic" && backend !== "deepseek" && backend !== "claude-code";
-    $("#budget-row").hidden = backend !== "claude-code";
-    $("#agent-effort").value = backend === "claude-code" ? "low" : "high";
-    $("#agent-model").value = { anthropic: "claude-opus-5-5", "claude-code": "haiku", deepseek: "deepseek-flash", openai: "Qwen/Qwen2.5-VL-72B-Instruct" }[backend];
-  });
-  $("#start-manual").addEventListener("click", () => startSession(false));
-  $("#start-agent").addEventListener("click", () => startSession(true));
+  $("#start-manual").addEventListener("click", startSession);
   $("#refresh-runs").addEventListener("click", refreshRuns);
   $("#show-overlay").addEventListener("change", () => drawOverlay(state.run.step_records[state.stepIndex]));
   $("#play-frames").addEventListener("click", playFrames);
   $("#live-btn").addEventListener("click", () => { setLive(!state.live); if (state.live) state.followLatest = true; });
   $("#realtime").addEventListener("change", (e) => api(`/api/sessions/${state.run.id}/settings`, { method: "POST", body: JSON.stringify({ realtime: e.target.checked }) }));
   $("#close-session").addEventListener("click", async () => { await api(`/api/sessions/${state.run.id}`, { method: "DELETE" }); openRun(state.run.id); });
-  $("#attach-agent").addEventListener("click", async () => {
-    try {
-      const run = await api(`/api/sessions/${state.run.id}/agent`, { method: "POST", body: JSON.stringify(agentSettings()) });
-      state.agentRunID = run.id;
-      await api(`/api/sessions/${state.run.id}/settings`, { method: "POST", body: JSON.stringify({ agent: agentSettings() }) });
-      findAgentRun();
-    } catch (e) { alert(e.message); }
+  $("#copy-attach").addEventListener("click", async () => {
+    const line = `Session.attach("${state.run.id}")`;
+    try { await navigator.clipboard.writeText(line); $("#copy-attach").textContent = "Copied ✓"; }
+    catch { $("#copy-attach").textContent = line; }
+    setTimeout(() => { $("#copy-attach").textContent = "Copy Session.attach(…)"; }, 2500);
   });
-  $("#stop-agent").addEventListener("click", async () => { if (state.agentRunID) { await api(`/api/agents/${state.agentRunID}/stop`, { method: "POST" }); findAgentRun(); } });
   $("#fn-select").addEventListener("change", buildArgs);
   $("#fn-send").addEventListener("click", sendManual);
   $("#fn-clear").addEventListener("click", () => { state.manualPoints = []; state.pushBall = null; buildArgs(); });

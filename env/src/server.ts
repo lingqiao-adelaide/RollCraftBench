@@ -4,7 +4,6 @@
 //   npm start                     # http://127.0.0.1:8765
 //   PORT=9000 HOST=0.0.0.0 npm start
 import "./shims";
-import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
@@ -23,24 +22,11 @@ const envDir = resolve(here, "..");
 const projectDir = resolve(envDir, "..");
 const uiDir = join(envDir, "ui");
 const runsDir = resolve(process.env.RUNS_DIR ?? join(projectDir, "runs"));
-const agentScript = join(projectDir, "agent", "run_agent.py");
 const PORT = Number(process.env.PORT ?? 8765);
 const HOST = process.env.HOST ?? "127.0.0.1";
 mkdirSync(runsDir, { recursive: true });
 
 const sessions = new Map<string, RollcraftEnv>();
-
-interface AgentRun {
-  id: string;
-  session: string;
-  args: string[];
-  started: string;
-  process: ChildProcess;
-  status: "running" | "finished" | "failed" | "stopped";
-  exitCode: number | null;
-  log: string[];
-}
-const agentRuns = new Map<string, AgentRun>();
 
 // MARK: - Helpers
 
@@ -139,36 +125,6 @@ async function levelPreview(ref: LevelRef, width: number): Promise<Buffer> {
   return png;
 }
 
-// MARK: - Agent processes started from the UI
-
-function startAgent(sessionID: string, agent: any): AgentRun {
-  if (!existsSync(agentScript)) throw new HttpError(500, `Agent script not found: ${agentScript}`);
-  // The project's virtual environment (setup.sh makes it), else the system Python.
-  const venv = join(projectDir, "agent", ".venv", "bin", "python");
-  const python = process.env.PYTHON ?? (existsSync(venv) ? venv : "python3");
-  const args = [agentScript, "--server", `http://127.0.0.1:${PORT}`, "--session", sessionID, "--agent-json", JSON.stringify(agent ?? {})];
-  const child = spawn(python, args, { cwd: projectDir, env: process.env, stdio: ["ignore", "pipe", "pipe"] });
-  const run: AgentRun = {
-    id: `agent-${Date.now().toString(36)}`, session: sessionID, args: args.slice(1), started: new Date().toISOString(),
-    process: child, status: "running", exitCode: null, log: [],
-  };
-  const take = (chunk: Buffer) => {
-    for (const line of chunk.toString("utf8").split("\n")) if (line.trim()) run.log.push(line);
-    if (run.log.length > 400) run.log.splice(0, run.log.length - 400);
-  };
-  child.stdout?.on("data", take);
-  child.stderr?.on("data", take);
-  child.on("error", (e) => { run.log.push(`Could not start ${python}: ${e.message}`); run.status = "failed"; });
-  child.on("exit", (code) => {
-    run.exitCode = code;
-    if (run.status === "running") run.status = code === 0 ? "finished" : "failed";
-  });
-  agentRuns.set(run.id, run);
-  return run;
-}
-
-const agentView = (r: AgentRun) => ({ id: r.id, session: r.session, started: r.started, status: r.status, exitCode: r.exitCode, log: r.log.slice(-200) });
-
 // MARK: - Routes
 
 async function route(req: IncomingMessage, res: ServerResponse) {
@@ -185,7 +141,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
 
   // GET /api/info
   if (method === "GET" && parts[1] === "info") {
-    return send(res, 200, { defaults: DefaultConfig, level_server: LevelServer.url, runs_dir: runsDir, agent_script: existsSync(agentScript) });
+    return send(res, 200, { defaults: DefaultConfig, level_server: LevelServer.url, runs_dir: runsDir });
   }
 
   // GET /api/levels?source=bundled|official[&refresh=1]
@@ -297,26 +253,12 @@ async function route(req: IncomingMessage, res: ServerResponse) {
       const env = session(id);
       return send(res, 200, { viewers: env.liveViewers, realtime: env.config.realtime, realtime_when_watched: env.config.realtime_when_watched, agent: env.agentStatus, marks: env.marks });
     }
-    // POST /api/sessions/:id/agent {backend, model, …}: start an agent process on this session
-    if (method === "POST" && sub === "agent") {
-      session(id);
-      return send(res, 200, agentView(startAgent(id, await body(req))));
-    }
     // DELETE /api/sessions/:id — ends the live session (its record stays on disk)
     if (method === "DELETE" && !sub) {
       const env = sessions.get(id);
       if (env) { env.save(); env.removeAllListeners(); sessions.delete(id); }
       return send(res, 200, { closed: !!env });
     }
-  }
-
-  // GET /api/agents, POST /api/agents/:id/stop
-  if (method === "GET" && parts[1] === "agents") return send(res, 200, { agents: [...agentRuns.values()].map(agentView).reverse() });
-  if (method === "POST" && parts[1] === "agents" && parts[3] === "stop") {
-    const run = agentRuns.get(parts[2]);
-    if (!run) throw new HttpError(404, "No such agent run");
-    if (run.status === "running") { run.status = "stopped"; run.process.kill("SIGTERM"); }
-    return send(res, 200, agentView(run));
   }
 
   send(res, 404, { error: `No route ${method} ${path}` });
@@ -381,7 +323,6 @@ server.listen(PORT, HOST, () => {
 
 const shutdown = () => {
   for (const s of sessions.values()) s.save();
-  for (const r of agentRuns.values()) if (r.status === "running") r.process.kill("SIGTERM");
   process.exit(0);
 };
 process.on("SIGINT", shutdown);

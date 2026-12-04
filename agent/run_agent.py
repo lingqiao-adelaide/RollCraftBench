@@ -20,8 +20,8 @@ Examples:
     # Random baseline (no model)
     python agent/run_agent.py --level bundled:tut-01 --backend random
 
-    # Attach to a session created in the UI (the UI's "Start with agent" does this)
-    python agent/run_agent.py --session 20261127-120000-tut-03-ab12
+    # Play a session started in the UI (Start session), continuing from where it stands
+    python agent/run_agent.py --session 20261127-120000-tut-03-ab12 --backend claude-code
 
 The episode loop itself is rollcraft/runner.py; the model backends are in rollcraft/backends/.
 The run (every step, screenshot and gesture) is recorded by the server in runs/<session>/ and shown in the UI.
@@ -66,7 +66,7 @@ def main() -> int:
     p.add_argument("--keep-images", type=int, default=0, help="OpenAI-compatible: keep only the last N screenshots in context (0 = all)")
     p.add_argument("--max-tokens", type=int)
     p.add_argument("--seed", type=int, default=0, help="random backend seed")
-    p.add_argument("--agent-json", help="all agent settings as JSON (used by the UI); overrides the flags above")
+    p.add_argument("--agent-json", help="all agent settings as JSON; overrides the flags above")
     args = p.parse_args()
 
     agent_cfg: dict[str, Any] = {

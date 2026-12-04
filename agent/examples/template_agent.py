@@ -25,10 +25,19 @@ from rollcraft import ActionResult, Session  # noqa: E402
 
 
 class MyAgent:
+    """The agent interface (also used by evaluate.py): reset() at the start of an episode, decide() for the
+    next action, observe() with its result."""
+
     def __init__(self):
+        self.reset(None)
+
+    def reset(self, s: Session | None) -> None:
         self.angle_offset = 35.0     # aim this many degrees above the straight line to the goal
         self.strength = 0.6
         self.last: ActionResult | None = None
+
+    def observe(self, result: ActionResult) -> None:
+        self.last = result
 
     def decide(self, s: Session) -> tuple[str, dict, str]:
         """Returns (function name, arguments, reason). Replace this with your agent (a VLM, a planner, ...)."""
@@ -90,6 +99,7 @@ def main() -> int:
         s.step_delay = 1.5   # pause after each action so you can look at the result
 
     agent = MyAgent()
+    agent.reset(s)
     while not s.done:
         name, args, reason = agent.decide(s)
         s.say(reason)                                   # live in the UI's agent panel
@@ -104,7 +114,7 @@ def main() -> int:
         if a.watch:
             time.sleep(1.0)                             # time to see the plan before it is executed
         r = s.act(name, reason, **args)
-        agent.last = r
+        agent.observe(r)
         m = r.measurements
         print(f"step {r.step}: {name}{args} -> {'ok' if r.ok else 'FAILED'}: {r.message} [{r.status}]"
               f"  closest to goal {m.get('min_goal_distance')} px, {len(m.get('trajectory', []))} samples")

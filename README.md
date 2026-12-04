@@ -2,11 +2,26 @@
 
 **A benchmark environment for vision-language-model agents that solve physics puzzles by hand.**
 
-RollCraftBench runs the real [RollCraft](https://rollcraft-server.onrender.com) game engine headless and
-lets an agent play it the way a person does: it sees screenshots and acts through **function calls** that
-are performed as touch gestures (choose a tool, then press, drag and release on the level), optionally
-with the imperfection of a human hand. A web UI shows every session live, and every action is recorded
-with its screenshot, video and measurements.
+**RollCraft** is a hand-drawn 2D physics puzzle game: get the red ball into the green GOAL using a few
+tools: push the ball, draw lines that become solid objects, drop blocks and balls, place TNT, rockets,
+rivets and clocks. Levels combine seesaws, glass, springs, carts, boost and slow zones and no-drop zones,
+so solving one means seeing the scene, predicting the physics, planning a short sequence of tool uses, and
+executing it precisely.
+
+**RollCraftBench** turns the game into a benchmark for vision-language-model agents. It runs the real
+RollCraft engine headless and lets an agent play the way a person does: the agent sees screenshots and
+acts through **function calls** that are performed as touch gestures (choose a tool, then press, drag and
+release on the level), optionally with the imperfection of a human hand. This separates the abilities a
+player needs: **perception** (pure vision, or exact positions as a control condition), **physical
+reasoning and planning**, **motor execution** (seeded, human-like gesture noise), and **learning from
+failed attempts**. Agents are written in Python with a small library; a web UI shows every session live,
+and every action is recorded with its screenshot, video and measurements.
+
+Levels: 14 tutorial levels (one mechanic each, included) and the game's official levels from the
+RollCraft level server (cached on first use, so experiments rerun on identical levels).
+
+**→ New here? Read the [research guide](docs/GUIDE.md)**: concepts, the Python library, building and
+evaluating agents, analysing results, and experiment design.
 
 ![The inspection UI: what the agent saw and its proposed line (left), the result (right), the step list and details](docs/ui.png)
 
@@ -14,7 +29,8 @@ with its screenshot, video and measurements.
   clocks, exactly as a player does, inside the game's own touch handling and physics.
 - **Bring your own agent.** A small Python API (`Session`) to start a session, query the screenshot,
   object positions, the video and measurements of the last action, and act. Or use a built-in backend:
-  Claude (API or Claude Code), any OpenAI-compatible VLM (vLLM, SGLang, DeepSeek), or a random baseline.
+  any model on OpenRouter, Claude (API or Claude Code), any OpenAI-compatible VLM (vLLM, SGLang,
+  DeepSeek), or a random baseline.
 - **Watch and inspect.** Live view, the agent's streamed reasoning, its plan drawn over the level, the
   intended vs. actual finger path, and a replay of every action.
 - **Controlled experiments.** Seeded humanization, pure-vision vs. privileged state, batch runs over
@@ -22,6 +38,7 @@ with its screenshot, video and measurements.
 
 ## Contents
 
+- [Research guide](docs/GUIDE.md) (separate document)
 - [Quick start](#quick-start)
 - [Write your own agent](#write-your-own-agent)
 - [Built-in model agents](#built-in-model-agents)
@@ -44,13 +61,14 @@ cd RollCraftBench
 cd env && npm start              # environment server + UI at http://127.0.0.1:8765
 ```
 
-Open http://127.0.0.1:8765, pick a level and press *Start (play by hand)* or *Start with agent*. From a
-second terminal (in the repository folder):
+Open http://127.0.0.1:8765 to play a level by hand and to watch and inspect every session. Agents run
+from Python, in a second terminal (in the repository folder); their sessions appear in the UI live:
 
 ```sh
 agent/.venv/bin/python agent/run_agent.py --level bundled:tut-01 --backend random       # no model needed
 agent/.venv/bin/python agent/run_agent.py --level bundled:tut-02 --backend claude-code  # your Claude Code login, low cost
 agent/.venv/bin/python agent/examples/template_agent.py --level bundled:tut-02 --watch  # a scripted agent, opens the UI
+agent/.venv/bin/python agent/examples/vlm_agent.py --level bundled:tut-02 --watch       # a VLM via OpenRouter (openrouter_key.txt)
 ```
 
 Levels: `bundled:tut-01` … `tut-14` (tutorial, included), `official:<ID>` / `cloud:<ID>` (any level on the
@@ -120,11 +138,13 @@ for when you want the raw observation dicts.
 
 ## Built-in model agents
 
-`agent/run_agent.py` plays one episode with a model backend (it is also what the UI's *Start with agent*
-runs). The loop is `rollcraft/runner.py`; the system prompt (`rollcraft/prompts.py`) has no
+`agent/run_agent.py` plays one episode with a model backend; `--session <id>` lets it continue a session
+started in the UI. The loop is `rollcraft/runner.py`; the system prompt (`rollcraft/prompts.py`) has no
 level-specific advice, so results measure the model, not the prompt.
 
 ```sh
+agent/.venv/bin/python agent/run_agent.py --level bundled:tut-03 --backend openrouter        # OPENROUTER_API_KEY or openrouter_key.txt
+agent/.venv/bin/python agent/run_agent.py --level bundled:tut-03 --backend openrouter --model anthropic/claude-sonnet-5.5
 export ANTHROPIC_API_KEY=…
 agent/.venv/bin/python agent/run_agent.py --level bundled:tut-03                               # Claude Opus 5.5, effort high
 agent/.venv/bin/python agent/run_agent.py --level official:CH1YDV6SDS --effort xhigh --state   # + object positions
@@ -140,6 +160,9 @@ agent/.venv/bin/python agent/run_agent.py --level bundled:tut-02 --backend opena
   is append-only so the cache and earlier thinking stay valid. Server-side refusal fallbacks are **on** by
   default: if the model declines a turn the API reruns it on a fallback model; each step's meta records
   `served_by`. Use `--no-fallbacks` for strict single-model evaluations.
+- **OpenRouter** (`--backend openrouter`, same module as below): any model on https://openrouter.ai with
+  image input and tool calls, through one key (`OPENROUTER_API_KEY` or `openrouter_key.txt`). Default
+  model `deepseek/deepseek-v4.1-flash` (vision, tools, low cost); choose another with `--model`.
 - **OpenAI-compatible** (`backends/openai_compat.py`, also `--backend deepseek`): open VLMs behind vLLM/SGLang (serve with tool calling enabled,
   e.g. `vllm serve Qwen/Qwen2.5-VL-72B-Instruct --enable-auto-tool-choice --tool-call-parser hermes`), or
   any compatible API. Understands a JSON `{"name", "arguments"}` in the text from models without tool calling.
@@ -180,13 +203,15 @@ whose full record is in `runs/<session>/` and at `http://127.0.0.1:8765/?run=<id
 | Learning from failed attempts | `max_attempts` 1 vs. 3 |
 
 Use at least 3 seeds (the seed drives the hand's imprecision), report the error bars, and treat any prompt
-change as a new condition. A random-backend batch gives the floor; *Start (play by hand)* gives a human baseline.
+change as a new condition. A random-backend batch gives the floor; playing by hand in the UI (*Start session*) gives a human baseline.
 
 ## The UI
 
+The UI is for watching and inspecting; agents are written and run in Python (see above), never from the page.
+
 - **New session**: pick a level (Bundled, Official from the server, or by ID), adjust the environment
-  settings, then *Start (play by hand)* or *Start with agent* (Claude API, Claude Code, DeepSeek or an
-  OpenAI-compatible endpoint; the agent runs as a child process and its log appears under the run).
+  settings, then *Start session* to play it by hand, or let an agent join it: *Copy Session.attach(…)* in
+  the run header copies the line for your Python code (or use `run_agent.py --session <id>`).
 - **Runs**: every session, live (red dot) or finished, read from `runs/`.
 - **Open a run by link**: `http://127.0.0.1:8765/?run=<session id>`.
 - **Run view**: left, the screenshot the agent saw before the selected step with the action drawn over it:
@@ -293,7 +318,6 @@ from physical reasoning (e.g. compare the same model with and without it).
 | `GET /api/sessions/:id/observation` · `/functions?format=raw\|anthropic\|openai` | |
 | `GET /api/sessions` · `GET /api/sessions/:id` | run summaries / full record |
 | `POST /api/sessions/:id/settings` `{realtime, agent}` · `DELETE /api/sessions/:id` | |
-| `POST /api/sessions/:id/agent` `{backend, model, …}` · `GET /api/agents` · `POST /api/agents/:id/stop` | agent processes |
 | `POST /api/sessions/:id/agent_status` `{state, text}` | the agent's live status for the UI (`RollcraftEnv.status()`) |
 | `WS /ws?session=:id` | live JPEG frames (binary); `{type: "action"}` when a call starts, `{type: "step"}` when it ends, `{type: "agent"}` status |
 | `GET /api/sessions/:id/state` | object positions now (for scripts, whatever `include_state` says) |
@@ -304,7 +328,7 @@ An observation: `image` (PNG, base64), `image_width`, `image_height`, `level_hei
 `done`, `won`, `step`, `attempt`, `phase`, `inventory`, and `state` with `include_state`. Anything passed as
 `meta` (the agent's text, model, token use) is stored with the step and shown in the UI.
 
-`HOST=0.0.0.0` exposes the API to the network, including starting agent processes that spend API credit;
+`HOST=0.0.0.0` exposes the API (anyone who can reach it can create and play sessions) to the network;
 on a shared server keep the default `127.0.0.1` and use an SSH tunnel (`ssh -L 8765:localhost:8765 server`).
 
 ## Run records and verification
@@ -347,8 +371,9 @@ agent/                      Python
     runner.py               run_episode(): the loop that lets a model backend play
     prompts.py              what model agents are told (no level-specific advice)
     backends/               claude_api.py · claude_code.py · openai_compat.py (vLLM, DeepSeek) · random_agent.py
-  examples/template_agent.py  a starting point for your own agent
-  run_agent.py              CLI: one episode with a model backend (also what the UI starts)
+  examples/                 template_agent.py (scripted) · vlm_agent.py (VLM via OpenRouter) ·
+                            openrouter_agents.py (model presets) · evaluate.py (levels × seeds -> results)
+  run_agent.py              CLI: one episode with a model backend
   run_batch.py              CLI: many levels × seeds -> results/*.jsonl
   summarize.py              CLI: win rates per results file / level
 runs/                       one folder per session: run.json, screenshots, frames, agent transcript

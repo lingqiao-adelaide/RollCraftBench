@@ -2,6 +2,7 @@
 
     anthropic     Claude via the Anthropic API              claude_api.py
     claude-code   Claude via the `claude` CLI (low cost)    claude_code.py
+    openrouter    any model on OpenRouter (one API key)     openai_compat.py
     openai        any OpenAI-compatible endpoint (vLLM...)  openai_compat.py
     deepseek      DeepSeek's API (OpenAI-compatible)        openai_compat.py
     random        random calls, a baseline                  random_agent.py
@@ -15,9 +16,12 @@ from typing import Any
 
 from .base import Decision, read_key
 
-BACKENDS = ("anthropic", "claude-code", "openai", "deepseek", "random")
+BACKENDS = ("anthropic", "claude-code", "openrouter", "openai", "deepseek", "random")
 
-__all__ = ["BACKENDS", "Decision", "make_backend"]
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash"  # vision + tool calls, low cost
+
+__all__ = ["BACKENDS", "OPENROUTER_DEFAULT_MODEL", "OPENROUTER_URL", "Decision", "make_backend"]
 
 
 def make_backend(cfg: dict[str, Any]):
@@ -33,8 +37,21 @@ def make_backend(cfg: dict[str, Any]):
             thinking=cfg.get("thinking", True),
             fallbacks=cfg.get("fallbacks", True),
         )
-    if backend in ("openai", "deepseek"):
+    if backend in ("openrouter", "openai", "deepseek"):
         from .openai_compat import OpenAICompatBackend
+    if backend == "openrouter":
+        # OpenRouter's OpenAI-compatible API: one key (OPENROUTER_API_KEY or openrouter_key.txt) for many models,
+        # e.g. deepseek/deepseek-v4.1-flash, anthropic/claude-haiku-5.5, qwen/qwen3-vl-235b-a22b-instruct.
+        return OpenAICompatBackend(
+            model=cfg.get("model") or OPENROUTER_DEFAULT_MODEL,
+            base_url=cfg.get("base_url") or OPENROUTER_URL,
+            api_key=cfg.get("api_key") or read_key(cfg.get("api_key_file") or "openrouter_key.txt", "OPENROUTER_API_KEY"),
+            max_tokens=int(cfg.get("max_tokens", 8192)),
+            keep_images=int(cfg.get("keep_images", 0) or 0),
+            temperature=cfg.get("temperature"),
+            images=cfg.get("images", True),
+            reasoning_effort=cfg.get("effort") or None,
+        )
     if backend == "openai":
         return OpenAICompatBackend(
             model=cfg.get("model") or "Qwen/Qwen2.5-VL-72B-Instruct",
